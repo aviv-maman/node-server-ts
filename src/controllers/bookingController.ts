@@ -1,7 +1,7 @@
-import { ProductModel } from '../models/productModel';
-import { BookingModel } from '../models/bookingModel';
-import { catchAsync } from '../utils/catchAsync';
-import handlerFactory from './handlerFactory';
+import { ProductModel } from '../models/productModel.ts';
+import { BookingModel } from '../models/bookingModel.ts';
+import { catchAsync } from '../utils/catchAsync.ts';
+import handlerFactory from './handlerFactory.ts';
 
 const getCheckoutSession = catchAsync(async (req, res, next) => {
   // 1) Get the currently booked product

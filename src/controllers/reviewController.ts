@@ -1,6 +1,6 @@
-import { ReviewModel } from '../models/reviewModel';
+import { ReviewModel } from '../models/reviewModel.ts';
 import type { NextFunction, Request, Response } from 'express';
-import handlerFactory from './handlerFactory';
+import handlerFactory from './handlerFactory.ts';
 
 const setProductUserIds = (req: Request, res: Response, next: NextFunction) => {
   // Allow nested routes

@@ -1,6 +1,4 @@
 import type { UploadApiOptions } from 'cloudinary';
-import dotenv from 'dotenv';
-dotenv.config({ path: '../config.env' });
 
 const cloudinaryOptions = {
   cloudName: process.env.CLOUDINARY_CLOUD_NAME,

@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from 'express';
 import { MongoServerError } from 'mongodb';
 import { Error as MongooseError } from 'mongoose';
-import AppError from '../utils/appError';
+import AppError from '../utils/appError.ts';
 
 const handleCastErrorDB = (err: MongooseError.CastError) => {
   const message = `Invalid ${err.path}: ${err.value}.`;

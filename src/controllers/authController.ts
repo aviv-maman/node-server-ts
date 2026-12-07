@@ -2,19 +2,19 @@
 import crypto from 'crypto';
 //3rd Party Modules
 import type { CookieOptions, NextFunction, Request, Response } from 'express';
-import { sign as jwtSign, verify as jwtVerify } from 'jsonwebtoken';
-import type { JwtPayload } from 'jsonwebtoken';
+import jwt from 'jsonwebtoken';
+import type { JwtPayload, SignOptions } from 'jsonwebtoken';
 import { OAuth2Client } from 'google-auth-library';
 import type { Credentials } from 'google-auth-library';
 import type { HydratedDocument } from 'mongoose';
-import { omit } from 'lodash';
+import lodash from 'lodash';
 //User Model
-import { UserModel } from '../models/userModel';
-import type { User } from '../models/userModel';
+import { UserModel } from '../models/userModel.ts';
+import type { User } from '../models/userModel.ts';
 //Utils
-import { catchAsync } from '../utils/catchAsync';
-import AppError from '../utils/appError';
-import { sendEmail } from '../utils/email';
+import { catchAsync } from '../utils/catchAsync.ts';
+import AppError from '../utils/appError.ts';
+import { sendEmail } from '../utils/email.ts';
 
 type JwtPayloadExtended = JwtPayload & { id: string };
 
@@ -23,9 +23,9 @@ const signToken = async (id: string, jwtIdRaw: string) => {
     .createHash('sha256')
     .update(jwtIdRaw)
     .digest('hex');
-  return jwtSign({ id }, process.env.JWT_SECRET ?? '', {
+  return jwt.sign({ id }, process.env.JWT_SECRET ?? '', {
     algorithm: 'HS256',
-    expiresIn: process.env.JWT_EXPIRES_IN,
+    expiresIn: process.env.JWT_EXPIRES_IN as SignOptions['expiresIn'],
     issuer: process.env.JWT_ISSUER,
     subject: id.toString(),
     jwtid: jwtIdHash,
@@ -60,7 +60,7 @@ const createSendToken = async (
   res.cookie('jwt', token, cookieOptions);
 
   // Remove password from output
-  const userWithoutPassword = omit(user, user.password);
+  const userWithoutPassword = lodash.omit(user, user.password);
 
   res.status(statusCode).json({
     success: true,
@@ -75,7 +75,7 @@ const verifyToken = async (
 ): Promise<JwtPayloadExtended> => {
   return new Promise((resolve, reject) => {
     const jwtIdHash = crypto.createHash('sha256').update(jwtId).digest('hex');
-    jwtVerify(
+    jwt.verify(
       token,
       process.env.JWT_SECRET ?? '',
       {
@@ -560,7 +560,7 @@ export const googleLoginCode = catchAsync(async (req, res, next) => {
   const oauth2Client = new OAuth2Client({
     clientId: process.env.GOOGLE_CLIENT_ID,
     clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-    redirectUri: 'http://localhost:3000' ?? process.env.GOOGLE_REDIRECT_URI,
+    redirectUri: process.env.GOOGLE_REDIRECT_URI ?? 'http://localhost:3000',
   });
 
   const base64Code = req.body.code as string;

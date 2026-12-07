@@ -1,8 +1,8 @@
-import { catchAsync } from '../utils/catchAsync';
-import AppError from '../utils/appError';
+import { catchAsync } from '../utils/catchAsync.ts';
+import AppError from '../utils/appError.ts';
 import { Model } from 'mongoose';
 import type { FilterQuery } from 'mongoose';
-import APIFeatures from '../utils/apiFeatures';
+import APIFeatures from '../utils/apiFeatures.ts';
 
 const deleteOne = (Model: Model<any>) =>
   catchAsync(async (req, res, next) => {

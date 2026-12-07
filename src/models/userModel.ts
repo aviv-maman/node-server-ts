@@ -1,8 +1,8 @@
 import crypto from 'crypto';
 import { model, Schema } from 'mongoose';
-import type { InferSchemaType } from 'mongoose';
+import type { InferSchemaType, Query } from 'mongoose';
 import validator from 'validator';
-import { compare as bcryptCompare, hash as bcryptHash } from 'bcryptjs';
+import bcrypt from 'bcryptjs';
 
 interface IUser extends InferSchemaType<typeof userSchema> {
   password: string;
@@ -126,7 +126,7 @@ Arrow functions explicitly prevent binding this, so your method will not have ac
 */
     methods: {
       async correctPassword(candidatePassword: string, userPassword: string) {
-        return await bcryptCompare(candidatePassword, userPassword);
+        return await bcrypt.compare(candidatePassword, userPassword);
       },
       changedPasswordAfter(JWTTimestamp?: number) {
         if (this.passwordChangedAt) {
@@ -203,7 +203,7 @@ userSchema.pre('save', async function (next) {
   if (!this.isModified('password')) return next();
 
   // Hash the password with cost of 12
-  this.password = await bcryptHash(this.password, 12);
+  this.password = await bcrypt.hash(this.password, 12);
 
   // Delete passwordConfirm field
   this.set('passwordConfirm', undefined);
@@ -217,7 +217,7 @@ userSchema.pre('save', function (next) {
   next();
 });
 
-userSchema.pre(/^find/, function (next) {
+userSchema.pre(/^find/, function (this: Query<unknown, unknown>, next) {
   // this points to the current query
   this.find({ active: { $ne: false } });
   next();

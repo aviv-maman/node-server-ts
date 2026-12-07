@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import bookingController from '../controllers/bookingController';
-import { protect, restrictTo } from '../controllers/authController';
+import bookingController from '../controllers/bookingController.ts';
+import { protect, restrictTo } from '../controllers/authController.ts';
 
 const bookingRouter = Router();
 

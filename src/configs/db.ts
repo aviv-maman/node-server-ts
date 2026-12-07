@@ -1,5 +1,6 @@
-import { connect, connection, version } from 'mongoose';
-import AppError from '../utils/appError';
+import mongoose from 'mongoose';
+const { connect, connection, version } = mongoose;
+import AppError from '../utils/appError.ts';
 
 const DB = (process.env.MONGO_URI ?? '').replace(
   '<password>',
