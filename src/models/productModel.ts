@@ -1,8 +1,14 @@
 import { model, Schema } from 'mongoose';
 import type { InferSchemaType } from 'mongoose';
-import slugify from 'slugify';
 // import { UserModel } from './userModel.ts';
-// import validator from 'validator';
+
+const slugify = (text: string) =>
+  text
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
 
 const productSchema = new Schema(
   {
@@ -123,7 +129,7 @@ productSchema.virtual('reviews', {
 
 // DOCUMENT MIDDLEWARE: runs before .save() and .create() and NOT after .update()
 productSchema.pre('save', function (next) {
-  this.slug = slugify.default(this.name, { lower: true }); // this = document
+  this.slug = slugify(this.name); // this = document
   next();
 });
 

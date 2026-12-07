@@ -7,7 +7,6 @@ import type { JwtPayload, SignOptions } from 'jsonwebtoken';
 import { OAuth2Client } from 'google-auth-library';
 import type { Credentials } from 'google-auth-library';
 import type { HydratedDocument } from 'mongoose';
-import lodash from 'lodash';
 //User Model
 import { UserModel } from '../models/userModel.ts';
 import type { User } from '../models/userModel.ts';
@@ -60,7 +59,7 @@ const createSendToken = async (
   res.cookie('jwt', token, cookieOptions);
 
   // Remove password from output
-  const userWithoutPassword = lodash.omit(user, user.password);
+  const { password, ...userWithoutPassword } = user.toObject();
 
   res.status(statusCode).json({
     success: true,

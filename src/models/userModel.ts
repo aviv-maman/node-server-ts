@@ -1,8 +1,10 @@
 import crypto from 'crypto';
 import { model, Schema } from 'mongoose';
 import type { InferSchemaType, Query } from 'mongoose';
-import validator from 'validator';
 import bcrypt from 'bcryptjs';
+
+const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+const isMobilePhone = (value: string) => /^\+?[\d\s()-]{7,20}$/.test(value);
 
 interface IUser extends InferSchemaType<typeof userSchema> {
   password: string;
@@ -23,7 +25,7 @@ const userSchema = new Schema(
       required: [true, 'Please provide your email'],
       unique: true,
       lowercase: true,
-      validate: [validator.isEmail, 'Please provide a valid email'],
+      validate: [isEmail, 'Please provide a valid email'],
     },
     dateOfBirth: {
       type: Date,
@@ -33,7 +35,7 @@ const userSchema = new Schema(
     phoneNumber: {
       type: String,
       // required: [true, 'Please enter your phone number!'],
-      validate: [validator.isMobilePhone, 'Please provide a valid number'],
+      validate: [isMobilePhone, 'Please provide a valid number'],
     },
     photo: {
       type: String,
@@ -108,7 +110,7 @@ const userSchema = new Schema(
     candidateEmail: {
       type: String,
       lowercase: true,
-      validate: [validator.isEmail, 'Please provide a valid email'],
+      validate: [isEmail, 'Please provide a valid email'],
       select: false,
     },
     googleId: {
