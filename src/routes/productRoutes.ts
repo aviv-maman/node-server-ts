@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import productController from '../controllers/productController';
-import { protect, restrictTo } from '../controllers/authController';
-import reviewRouter from './reviewRoutes';
+import productController from '../controllers/productController.ts';
+import { protect, restrictTo } from '../controllers/authController.ts';
+import reviewRouter from './reviewRoutes.ts';
 
 const productRouter = Router();
 

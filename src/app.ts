@@ -14,13 +14,13 @@ import cookieParser from 'cookie-parser';
 import compression from 'compression';
 import cors from 'cors';
 //Error handling
-import AppError from './utils/appError';
-import globalErrorHandler from './controllers/errorController';
+import AppError from './utils/appError.ts';
+import globalErrorHandler from './controllers/errorController.ts';
 //Routes
-import productRouter from './routes/productRoutes';
-import userRouter from './routes/userRoutes';
-import reviewRouter from './routes/reviewRoutes';
-import bookingRouter from './routes/bookingRoutes';
+import productRouter from './routes/productRoutes.ts';
+import userRouter from './routes/userRoutes.ts';
+import reviewRouter from './routes/reviewRoutes.ts';
+import bookingRouter from './routes/bookingRoutes.ts';
 
 const app: Application = express();
 
@@ -41,7 +41,7 @@ app.use(cors({ origin: 'http://localhost:3000', credentials: true }));
 ////
 
 // Serving static files
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(import.meta.dirname, 'public')));
 
 // Set security HTTP headers
 app.use(helmet());
@@ -107,7 +107,7 @@ app.use('/api/v1/users', userRouter);
 app.use('/api/v1/reviews', reviewRouter);
 app.use('/api/v1/bookings', bookingRouter);
 
-app.all('*', (req, res, next) => {
+app.all('/{*splat}', (req, res, next) => {
   next(new AppError(`Can't find ${req.originalUrl} on this server!`, 404));
 });
 

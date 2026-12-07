@@ -1,5 +1,5 @@
 import { model, Schema } from 'mongoose';
-import type { InferSchemaType } from 'mongoose';
+import type { InferSchemaType, Query } from 'mongoose';
 
 const bookingSchema = new Schema({
   product: {
@@ -26,7 +26,7 @@ const bookingSchema = new Schema({
   },
 });
 
-bookingSchema.pre(/^find/, function (next) {
+bookingSchema.pre(/^find/, function (this: Query<unknown, unknown>, next) {
   this.populate('user').populate({
     path: 'product',
     select: 'name',

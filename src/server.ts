@@ -1,15 +1,12 @@
-import dotenv from 'dotenv';
-dotenv.config({ path: './config.env' });
-
 process.on('uncaughtException', (err: Error) => {
   console.log('Uncaught Exception! 💥 Shutting down... 💩');
   console.error(err.name, err.message, err.stack);
   process.exit(1);
 });
 
-import app from './app';
+import app from './app.ts';
 
-import connectDB from './configs/db';
+import connectDB from './configs/db.ts';
 //mongodb://127.0.0.1:27017/test-db
 connectDB();
 

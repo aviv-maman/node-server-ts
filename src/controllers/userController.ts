@@ -1,12 +1,12 @@
 import multer from 'multer';
 import type { FileFilterCallback } from 'multer';
 import sharp from 'sharp';
-import { UserModel } from '../models/userModel';
-import { catchAsync } from '../utils/catchAsync';
-import AppError from '../utils/appError';
+import { UserModel } from '../models/userModel.ts';
+import { catchAsync } from '../utils/catchAsync.ts';
+import AppError from '../utils/appError.ts';
 import type { NextFunction, Request, Response } from 'express';
-import handlerFactory from './handlerFactory';
-import uploadImageToCloudinary from '../utils/upload';
+import handlerFactory from './handlerFactory.ts';
+import uploadImageToCloudinary from '../utils/upload.ts';
 
 // const multerStorage = multer.diskStorage({
 //   destination: (req, file, cb) => {

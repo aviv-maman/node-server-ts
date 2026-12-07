@@ -1,5 +1,5 @@
 import { createTransport } from 'nodemailer';
-import Mail from 'nodemailer/lib/mailer';
+import type Mail from 'nodemailer/lib/mailer';
 import type SMTPTransport from 'nodemailer/lib/smtp-transport';
 
 export const sendEmail = async (options: Mail.Options) => {

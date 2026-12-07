@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import reviewController from '../controllers/reviewController';
-import { protect, restrictTo } from '../controllers/authController';
+import reviewController from '../controllers/reviewController.ts';
+import { protect, restrictTo } from '../controllers/authController.ts';
 
 const reviewRouter = Router({ mergeParams: true });
 

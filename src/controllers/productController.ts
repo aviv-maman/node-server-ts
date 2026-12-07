@@ -1,11 +1,11 @@
 import multer from 'multer';
 import type { FileFilterCallback } from 'multer';
 import sharp from 'sharp';
-import { ProductModel } from '../models/productModel';
-import { catchAsync } from '../utils/catchAsync';
-import handlerFactory from './handlerFactory';
+import { ProductModel } from '../models/productModel.ts';
+import { catchAsync } from '../utils/catchAsync.ts';
+import handlerFactory from './handlerFactory.ts';
 import type { NextFunction, Request, Response } from 'express';
-import AppError from '../utils/appError';
+import AppError from '../utils/appError.ts';
 
 const multerStorage = multer.memoryStorage();
 

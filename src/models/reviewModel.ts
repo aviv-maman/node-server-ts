@@ -1,7 +1,7 @@
 // review / rating / createdAt / ref to product / ref to user
-import { model, Schema } from 'mongoose';
-import type { InferSchemaType } from 'mongoose';
-import { ProductModel } from './productModel';
+import { model, Schema, Types } from 'mongoose';
+import type { InferSchemaType, Query } from 'mongoose';
+import { ProductModel } from './productModel.ts';
 
 const reviewSchema = new Schema(
   {
@@ -37,11 +37,11 @@ const reviewSchema = new Schema(
     toJSON: { virtuals: true },
     toObject: { virtuals: true },
     statics: {
-      async calcAverageRatings(this, productId: string) {
+      async calcAverageRatings(this, productId: Types.ObjectId | string) {
         const stats = await this.aggregate([
           //this => the model. we need to aggregate always on the model
           {
-            $match: { product: productId },
+            $match: { product: new Types.ObjectId(productId) },
           },
           {
             $group: {
@@ -69,7 +69,7 @@ const reviewSchema = new Schema(
 
 reviewSchema.index({ product: 1, user: 1 }, { unique: true });
 
-reviewSchema.pre(/^find/, function (next) {
+reviewSchema.pre(/^find/, function (this: Query<unknown, unknown>, next) {
   // this.populate({
   //   path: 'product',
   //   select: 'name'
@@ -85,32 +85,15 @@ reviewSchema.pre(/^find/, function (next) {
   next();
 });
 
-interface IReview extends Review {
-  calcAverageRatings(productId: string): Promise<any>;
-  r: any;
-}
-
 /////////////////////////////////////////////////////
-reviewSchema.post('save', function (doc: IReview) {
+reviewSchema.post('save', async function () {
   // this points to current review
-  doc.calcAverageRatings(this.product.toString());
+  await ReviewModel.calcAverageRatings(this.product);
 });
 
-// findByIdAndUpdate
-// findByIdAndDelete
-reviewSchema.pre(
-  /^findOneAnd/,
-  { document: true, query: false },
-  async function (this, next) {
-    const review = await this.findOne().clone(); // r = review
-    this.set({ r: review });
-    next();
-  }
-);
-
-reviewSchema.post(/^findOneAnd/, async function (this: IReview) {
-  // await this.findOne(); does NOT work here, query has already executed
-  await this.r.constructor.calcAverageRatings(this.r.product.toString());
+// findByIdAndUpdate / findByIdAndDelete: recalculate from the affected review
+reviewSchema.post(/^findOneAnd/, async function (doc: Review | null) {
+  if (doc) await ReviewModel.calcAverageRatings(doc.product);
 });
 /////////////////////////////////////////////////////
 

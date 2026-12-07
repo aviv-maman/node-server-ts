@@ -1,7 +1,8 @@
-import { UploadApiOptions, v2 as cloudinary } from 'cloudinary';
+import { v2 as cloudinary } from 'cloudinary';
+import type { UploadApiOptions } from 'cloudinary';
 import type { NextFunction, Request } from 'express';
-import cloudinaryOptions from '../configs/cloudinary';
-import AppError from './appError';
+import cloudinaryOptions from '../configs/cloudinary.ts';
+import AppError from './appError.ts';
 
 const uploadImageToCloudinary = async (req: Request, next: NextFunction) => {
   const { apiKey, apiSecret, cloudName, uploadFolder, resourceType } =
