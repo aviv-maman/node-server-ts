@@ -4,15 +4,16 @@ import path from 'path';
 //3rd party Modules
 import express from 'express';
 import type { Application } from 'express';
-import morgan from 'morgan';
-import { rateLimit } from 'express-rate-limit';
 import helmet from 'helmet';
-import mongoSanitize from 'express-mongo-sanitize';
-// import sanitizer from 'perfect-express-sanitizer';
-import hpp from 'hpp';
-import cookieParser from 'cookie-parser';
 import compression from 'compression';
-import cors from 'cors';
+import {
+  cors,
+  hpp,
+  logger,
+  mongoSanitize,
+  parseCookies,
+  rateLimit,
+} from './utils/middlewares.ts';
 //Error handling
 import AppError from './utils/appError.ts';
 import globalErrorHandler from './controllers/errorController.ts';
@@ -26,7 +27,7 @@ const app: Application = express();
 
 // 1) GLOBAL MIDDLEWARES
 // Implement CORS
-app.use(cors({ origin: 'http://localhost:3000', credentials: true }));
+app.use(cors('http://localhost:3000'));
 
 ////
 // app.use(cors());
@@ -48,7 +49,7 @@ app.use(helmet());
 
 // Development logging
 if (process.env.NODE_ENV === 'development') {
-  app.use(morgan('dev'));
+  app.use(logger);
 }
 
 // Limit requests from same API
@@ -62,10 +63,10 @@ app.use('/api', limiter);
 // Body parser, reading data from body into req.body
 app.use(express.json({ limit: '10kb' }));
 app.use(express.urlencoded({ extended: true, limit: '10kb' }));
-app.use(cookieParser());
+app.use(parseCookies);
 
 // Data sanitization against NoSQL query injection
-app.use(mongoSanitize());
+app.use(mongoSanitize);
 
 // Data sanitization against XSS [DISABLED until security issue is resolved]
 // app.use(

@@ -1,6 +1,9 @@
 import type { NextFunction, Request, Response } from 'express';
-import { MongoServerError } from 'mongodb';
+import mongoose from 'mongoose';
 import { Error as MongooseError } from 'mongoose';
+
+const { MongoServerError } = mongoose.mongo;
+type MongoServerError = InstanceType<typeof MongoServerError>;
 import AppError from '../utils/appError.ts';
 
 const handleCastErrorDB = (err: MongooseError.CastError) => {
